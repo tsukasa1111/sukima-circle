@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 920" fill="none">
+  <defs>
+    <g id="clip" stroke-width="7" stroke-linecap="round">
+      <path d="M0 0v-60a21 21 0 0 1 42 0V35a15 15 0 0 1-30 0v-94a9 9 0 1 1 18 0v58"/>
+    </g>
+  </defs>
+  <g transform="translate(27 658) rotate(36)" stroke="#173a4d" stroke-width="3" stroke-linejoin="round">
+    <path d="M-19 387h50V-36L6-113-19-36z" fill="#093327" opacity=".1" transform="translate(6 8)"/>
+    <path d="M-19 387h50V-36L6-113-19-36z" fill="#f8d792"/>
+    <path d="M-19-36l16-13L13-33 31-36v420h-50z" fill="#ffbd3e"/>
+    <path d="M-3-46l16 14v417H-3z" fill="#ffe37c" stroke="none"/>
+    <path d="M14-86L6-113l-9 27z" fill="#173a4d"/>
+  </g>
+  <g transform="translate(1460 240) rotate(-28)">
+    <rect x="-28" y="-80" width="78" height="144" rx="12" fill="#103b3a" opacity=".12"/>
+    <g stroke="#19364a" stroke-width="3">
+      <rect x="-35" y="-87" width="78" height="144" rx="12" fill="#fffef7"/>
+      <path d="M-36-39h80v74h-80z" fill="#f79a89"/>
+      <path d="M-32-26h72m-72 48h72" stroke="#ffdac9" stroke-width="10"/>
+    </g>
+  </g>
+  <use href="#clip" transform="translate(171 134) rotate(41) scale(.83)" stroke="#f5785c"/>
+  <use href="#clip" transform="translate(1353 769) rotate(-32) scale(.96)" stroke="#588eab"/>
+  <use href="#clip" transform="translate(1299 852) rotate(59) scale(.75)" stroke="#e1953b"/>
+</svg>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#bde7dc">
+  <meta name="description" content="指やマウスで、まるをひと筆。文鳥先生が形のまるさ、線のつなぎ目、周回数をチェック！ お手本と見比べて100点を目指そう。">
+  <title>まる描き検定｜すきま百貨店</title>
+  <link rel="icon" href="./sensei.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./grade.js" defer></script>
+  <script src="./draw.js" defer></script>
+  <!-- share -->
+  <link rel="canonical" href="https://tsukasa1111.github.io/sukima-circle/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="すきま百貨店">
+  <meta property="og:title" content="まる描き検定｜すきま百貨店">
+  <meta property="og:description" content="指やマウスで、まるをひと筆。文鳥先生が形のまるさ、線のつなぎ目、周回数をチェック！ お手本と見比べて100点を目指そう。">
+  <meta property="og:url" content="https://tsukasa1111.github.io/sukima-circle/">
+  <meta property="og:image" content="https://tsukasa1111.github.io/sukima-circle/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="まる描き検定｜すきま百貨店">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /share -->
+</head>
+<body>
+  <div class="safe-actions"><header>
+    <a href="../sukima-arcade/"><span aria-hidden="true">←</span> すきま百貨店</a>
+    <div class="best">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+        <path d="M6 18 4 7l8 6 4-9 5 9 7-6-3 12zM6 23l19 1"/>
+      </svg>
+      自己ベスト <strong id="best">―</strong><span>点</span>
+    </div>
+  </header></div>
+  <main>
+    <section class="intro">
+      <h1><span>まる<svg viewBox="0 0 120 14" aria-hidden="true"><path d="M4 10Q38 1 115 5M20 12Q70 6 96 11"/></svg></span>描き検定</h1>
+      <div class="teacher">
+        <img id="teacher" src="./sensei.svg" width="132" height="132" alt="文鳥先生" draggable="false">
+        <p id="comment" role="status">ひと筆で大きく描いてね。<br>指やマウスを離したら採点！</p>
+      </div>
+    </section>
+    <section class="pad" aria-label="お絵描き帳">
+      <div class="page">
+        <div class="rings" aria-hidden="true"></div>
+        <div id="hint" aria-hidden="true">
+          <svg viewBox="0 0 160 92" width="138" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 78C17 58 41 44 56 53S18 95 22 79C26 64 51 60 55 78C61 91 67 60 78 78" stroke-width="3"/>
+            <path d="M83 77l7-22 45-44Q140 7 145 13L152 20Q155 25 151 29L106 72zM90 55l16 17M99 63l35-35M125 21l16 16M132 15l15 16"/>
+            <path d="M83 77l4-10 7 8z" fill="currentColor"/>
+            <path d="M90 23l-2-13M73 38l-13-5M104 25l7-12"/>
+          </svg>
+          <strong>ここにまるを描く</strong>
+        </div>
+        <canvas id="ink" width="1100" height="1100" aria-label="指やマウスでひと筆のまるを描く紙"></canvas>
+        <button type="button" id="compare" aria-pressed="true" hidden>
+          <span aria-hidden="true"></span>お手本の円
+        </button>
+      </div>
+    </section>
+    <section id="guidance" class="lower">
+      <h2>採点のポイント</h2>
+      <ol>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M25 6C-1 8 2 42 24 42C46 42 49 3 22 6"/></svg>
+          <span>かたち</span>きれいなまんまる
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M32 8C51 20 41 42 24 42S-3 17 15 9M22 6h2M21 2l4 8M20 10l6-8"/></svg>
+          <span>つなぎ目</span>始めと終わりがぴったり
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M23 7C3 9 1 41 24 42C43 43 48 17 32 10M41 8L30 8 33 18"/></svg>
+          <span>まわり方</span>ぐるっとちょうど1周
+        </li>
+      </ol>
+    </section>
+    <section id="report" class="lower" aria-live="polite" hidden>
+      <div class="marks">
+        <div class="mark">
+          <svg viewBox="0 0 164 115" aria-hidden="true"><path d="M120 14C43-12-16 47 12 83S148 108 157 59C164 22 110-5 51 14M66 10C32 19-3 40 15 74C36 112 132 115 150 71"/></svg>
+          <strong id="points"></strong>点
+        </div>
+        <dl>
+          <div><dt>まるさ</dt><dd id="shape"></dd></div>
+          <div><dt>つなぎ目</dt><dd id="join"></dd></div>
+          <div><dt>まわり方</dt><dd id="laps"></dd></div>
+        </dl>
+      </div>
+      <div class="actions">
+        <button id="again" type="button">もう一度</button>
+        <a id="save" download="まる描き検定.png">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>画像保存
+        </a>
+        <button id="share" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></svg>シェア
+        </button>
+      </div>
+      <div id="notice" role="status"></div>
+    </section>
+  </main>
+  <dialog aria-labelledby="share-title">
+    <h2 id="share-title">結果をシェア</h2>
+    <p>下の文章を選択してコピーしてください。</p>
+    <textarea readonly rows="8" aria-label="結果とURL"></textarea>
+    <form method="dialog"><button>閉じる</button></form>
+  </dialog>
+</body>
+</html>
